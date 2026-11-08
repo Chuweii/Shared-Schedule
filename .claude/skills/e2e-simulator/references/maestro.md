@@ -65,6 +65,22 @@ and also tap the real keys to test normal input. Keys can be selected by their
 text: `"1"`, `"2"`, and `"刪除"` for delete. This matters for the 6-digit OTP
 field.
 
+**Clearing a filled field: put the cursor at the end first.** `tapOn` a
+field's text lands the cursor where you tap, often mid-text, and
+`eraseText` only deletes before the cursor; the rest stays and the new text
+is inserted in front of it ("Legacy E" + "example.com"). Tap near the field's
+right edge (e.g. `point: 71%, 27%` for the Settings name field on iPhone 17),
+then `eraseText`, and `snap` to confirm it's empty before typing. Right after
+opening a screen, the first tap can also miss focus, so the erase does
+nothing.
+
+**AutoFill hijacks sign-up password fields.** A new-password field gets
+"Automatic Strong Password" and `inputText` only lands one character. Turn
+off Settings › General › AutoFill & Passwords on the simulator.
+
+**`docker logs --since` reads a time without a zone as local time.** Pass
+`--since 2m` or a UTC time ending in `Z`, or older requests get counted.
+
 **Capture before clearing.** Take a screenshot before `eraseText`, or the value
 you wanted to check is gone.
 
