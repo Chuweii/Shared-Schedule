@@ -9,6 +9,9 @@ against staging or production.
 - After `supabase db reset`, GoTrue returns 500 for a few seconds. Wait until
   `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:54321/auth/v1/health`
   prints `200`.
+- If it stays at `502` while `docker ps` shows `supabase_auth_Shared-Schedule`
+  healthy, Kong is still routing to the auth container's old IP (the reset
+  restarts it with a new one). Run `docker restart supabase_kong_Shared-Schedule`.
 - The simulator reaches `127.0.0.1:54321`; a real device doesn't. The Debug
   build reads `SUPABASE_URL` from `Config/Debug.xcconfig`.
 - There's no local `psql`. Use the container:
@@ -43,9 +46,6 @@ the dates, and load it after `db reset`. **Never add it to `seed.sql`.**
 | D | `test-student-d@example.com` | `d4e5f6a7-b8c9-0123-def0-456789012345` | "Another student": profile "Test Student D", Yoga member |
 | E | `test-legacy-e@example.com` | `e5f6a7b8-c9d0-1234-ef01-567890123456` | Legacy account: **no `user_profiles` row**, Yoga member (email fallback, rename upsert) |
 | F | `test-unverified-f@example.com` | `f6a7b8c9-d0e1-2345-f012-678901234567` | `email_confirmed_at = NULL` (login blocked with `Email not confirmed`) |
-
-Reconstructed from notes after the earlier copy was lost; the first run that
-uses it should confirm it loads cleanly, then remove this sentence.
 
 ```sql
 -- e2e supplementary data. Load after `supabase db reset`:
